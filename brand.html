@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Models Showcase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: url('Homebg.png') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #111f6b;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #0757f7;
+        }
+        
+        /* Search Bar */
+        .search-container {
+            display: flex;
+            margin: 20px 0 30px;
+            justify-content: center;
+        }
+        
+        .search-box {
+            display: flex;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+        
+        .search-box button {
+            padding: 12px 20px;
+            background: #111f6b;
+            color: white;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .search-box button:hover {
+            background: #2e3fa5;
+        }
+        
+        /* Main Content */
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-align: center;
+            background: linear-gradient(to right, #0e27a4, #000352);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: #a0aec0;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            text-align: center;
+        }
+        
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .brand-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+        
+        .brand-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .brand-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .brand-card:hover .brand-logo {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .brand-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .brand-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .brand-origin {
+            font-size: 0.9rem;
+            color: #a0aec0;
+            margin-bottom: 15px;
+        }
+        
+        .brand-description {
+            font-size: 0.9rem;
+            color: #cbd5e0;
+            line-height: 1.4;
+        }
+        
+        /* Exit Button */
+        .exit-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 119, 0.8);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+        
+        .exit-btn:hover {
+            background: #152ce0;
+            transform: scale(1.1);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #718096;
+            font-size: 0.9rem;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .brands-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .brands-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+            
+            .brand-logo {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .brand-name {
+                font-size: 1.1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">TT Display</div>
+            <nav>
+                <ul>
+                    <li><a href="brand.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" placeholder="Search for car models...">
+                <button>Search</button>
+            </div>
+        </div>
+        
+        <main>
+            <h1>Explore Car Models</h1>
+            <p class="subtitle">Browse through our collection of premium car brands and find your perfect vehicle</p>
+            
+            <div class="brands-grid">
+                <!-- Toyota -->
+                <div class="brand-card" onclick="window.location.href='toyota.html'">
+                    <div class="brand-logo">
+                        <img src="cars/toyota.png" alt="Toyota Logo">
+                    </div>
+                    <h3 class="brand-name">Toyota</h3>
+                    <p class="brand-origin">Japan</p>
+                    <p class="brand-description">Reliable vehicles known for durability and fuel efficiency. Popular models include Camry, Corolla, and RAV4.</p>
+                    </div>
+                
+                <!-- Volkswagen -->
+                <div class="brand-card" onclick="window.location.href='volkswagen.html'">
+                    <div class="brand-logo">
+                        <img src="cars/volkswagen.png" alt="Volkswagen Logo">
+                    </div>
+                    <h3 class="brand-name">Volkswagen</h3>
+                    <p class="brand-origin">Germany</p>
+                    <p class="brand-description">German engineering with a focus on quality and performance. Famous for the Golf and Beetle models.</p>
+                </div>
+                
+                <!-- Suzuki -->
+                <div class="brand-card" onclick="window.location.href='suzuki.html'">
+                    <div class="brand-logo">
+                        <img src="cars/suzuki.png" alt="Suzuki Logo">
+                    </div>
+                    <h3 class="brand-name">Suzuki</h3>
+                    <p class="brand-origin">Japan</p>
+                    <p class="brand-description">Compact and efficient vehicles perfect for urban environments. Known for Swift and Vitara models.</p>
+                </div>
+                
+                <!-- Hyundai -->
+                <div class="brand-card" onclick="window.location.href='hyundai.html'">
+                    <div class="brand-logo">
+                        <img src="cars/hyundai.png" alt="Hyundai Logo">
+                    </div>
+                    <h3 class="brand-name">Hyundai</h3>
+                    <p class="brand-origin">South Korea</p>
+                    <p class="brand-description">Modern designs with advanced technology and excellent warranties. Popular models include Tucson and Elantra.</p>
+                </div>
+                
+                <!-- Ford -->
+                <div class="brand-card" onclick="window.location.href='ford.html'">
+                    <div class="brand-logo">
+                        <img src="cars/ford.png" alt="Ford Logo">
+                    </div>
+                    <h3 class="brand-name">Ford</h3>
+                    <p class="brand-origin">United States</p>
+                    <p class="brand-description">American automotive icon known for trucks and performance vehicles. Famous for F-Series and Mustang.</p>
+                </div>
+                
+                <!-- Isuzu -->
+                <div class="brand-card" onclick="window.location.href='isuzu.html'">
+                    <div class="brand-logo">
+                        <img src="cars/isuzu.png" alt="Isuzu Logo">
+                    </div>
+                    <h3 class="brand-name">Isuzu</h3>
+                    <p class="brand-origin">Japan</p>
+                    <p class="brand-description">Specializes in commercial vehicles and diesel engines. Known for durable trucks and SUVs.</p>
+                </div>
+                
+                <!-- Nissan -->
+                <div class="brand-card" onclick="window.location.href='nissan.html'">
+                    <div class="brand-logo">
+                        <img src="cars/nissan.png" alt="Nissan Logo">
+                    </div>
+                    <h3 class="brand-name">Nissan</h3>
+                    <p class="brand-origin">Japan</p>
+                    <p class="brand-description">Innovative vehicles with advanced technology. Popular models include Altima, Rogue, and GT-R.</p>
+                </div>
+                
+                <!-- Kia -->
+                <div class="brand-card" onclick="window.location.href='kia.html'">
+                    <div class="brand-logo">
+                        <img src="cars/kia.png" alt="Kia Logo">
+                    </div>
+                    <h3 class="brand-name">Kia</h3>
+                    <p class="brand-origin">South Korea</p>
+                    <p class="brand-description">Stylish designs with impressive features at competitive prices. Known for Sportage and Sorento models.</p>
+                </div>
+                
+                <!-- Renault -->
+                <div class="brand-card" onclick="window.location.href='renault.html'">
+                    <div class="brand-logo">
+                        <img src="cars/renault.png" alt="Renault Logo">
+                    </div>
+                    <h3 class="brand-name">Renault</h3>
+                    <p class="brand-origin">France</p>
+                    <p class="brand-description">French automaker known for innovative designs and electric vehicles. Popular for Clio and Megane.</p>
+                </div>
+                
+                <!-- Mercedes-Benz -->
+                <div class="brand-card" onclick="window.location.href='mercedes.html'">
+                    <div class="brand-logo">
+                        <img src="cars/mercedes.png" alt="Mercedes-Benz Logo">
+                    </div>
+                    <h3 class="brand-name">Mercedes-Benz</h3>
+                    <p class="brand-origin">Germany</p>
+                    <p class="brand-description">Luxury vehicles renowned for comfort, performance, and cutting-edge technology. The S-Class is iconic.</p>
+                </div>
+
+                <!-- BMW -->
+                <div class="brand-card" onclick="window.location.href='bmw.html'">
+                    <div class="brand-logo">
+                        <img src="cars/bmw.png" alt="BMW Logo">
+                    </div>
+                    <h3 class="brand-name">BMW</h3>
+                    <p class="brand-origin">Germany</p>
+                    <p class="brand-description">Luxury vehicles renowned for comfort, performance, and cutting-edge technology. The S-Class is iconic.</p>
+                </div>
+
+                <!-- Audi -->
+                <div class="brand-card" onclick="window.location.href='audi.html'">
+                    <div class="brand-logo">
+                        <img src="cars/audi.png" alt="Audi Logo">
+                    </div>
+                    <h3 class="brand-name">Audi</h3>
+                    <p class="brand-origin">Germany</p>
+                    <p class="brand-description">Vorsprung durch Technik (Advancement through Technology). Premium vehicles with quattro all-wheel drive.</p>
+                </div>
+                
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 AutoShowcase. All rights reserved.</p>
+        </footer>        
+        <a href="login.html" class="exit-btn">X</a>
+    </div>
+
+    <script>
+        document.querySelector('.search-box button').addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-box input').value.toLowerCase();
+            const brandCards = document.querySelectorAll('.brand-card');
+            
+            brandCards.forEach(card => {
+                const brandName = card.querySelector('.brand-name').textContent.toLowerCase();
+                if (brandName.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        
+        document.querySelector('.search-box input').addEventListener('input', function() {
+            if (this.value === '') {
+                const brandCards = document.querySelectorAll('.brand-card');
+                brandCards.forEach(card => {
+                    card.style.display = 'block';
+                });
+            }
+        });
+        
+        document.querySelectorAll('.brand-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const brandName = this.querySelector('.brand-name').textContent;
+            });
+        });
+    </script>
+</body>
+</html>

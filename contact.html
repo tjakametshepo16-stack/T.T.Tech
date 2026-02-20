@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Car Models Showcase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: url('Homebg.png') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #111f6b;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #0757f7;
+        }
+
+        .search-container {
+            display: flex;
+            margin: 20px 0 30px;
+            justify-content: center;
+        }
+        
+        .search-box {
+            display: flex;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+        
+        .search-box button {
+            padding: 12px 20px;
+            background: #111f6b;
+            color: white;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .search-box button:hover {
+            background: #2e3fa5;
+        }
+        
+        /* Page Title */
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-align: center;
+            background: linear-gradient(to right, #0e27a4, #000352);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #a0aec0;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        /* Contact Content */
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section-title {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #0757f7;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 25px;
+            background: #0757f7;
+            border-radius: 2px;
+        }
+        
+        .section-content {
+            line-height: 1.7;
+            color: #cbd5e0;
+        }
+        
+        .highlight {
+            color: #fff;
+            font-weight: 500;
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-label {
+            margin-bottom: 8px;
+            color: #fff;
+            font-weight: 500;
+        }
+        
+        .form-input, .form-textarea {
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #0757f7;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-btn {
+            padding: 12px 25px;
+            background: #111f6b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background: #2e3fa5;
+        }
+        
+        /* Contact Info Cards */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        .info-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #0757f7;
+        }
+        
+        .info-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .info-description {
+            font-size: 0.9rem;
+            color: #a0aec0;
+            line-height: 1.5;
+        }
+        
+        /* Map Section */
+        .map-container {
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .map-placeholder {
+            text-align: center;
+            color: #a0aec0;
+            padding: 20px;
+        }
+        
+        .map-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        /* FAQ Section */
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+        
+        .faq-question {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            color: #a0aec0;
+            line-height: 1.6;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+        
+        .faq-toggle {
+            color: #0757f7;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+        
+        /* Exit Button */
+        .exit-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 119, 0.8);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+        
+        .exit-btn:hover {
+            background: #152ce0;
+            transform: scale(1.1);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #718096;
+            font-size: 0.9rem;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .contact-info {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">TT Display</div>
+            <nav>
+                <ul>
+                    <li><a href="brand.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" placeholder="Search for car models...">
+                <button>Search</button>
+            </div>
+        </div>
+        
+        <main>
+            <h1 class="page-title">Contact TT Display</h1>
+            <p class="page-subtitle">Get in touch with us for inquiries, partnerships, or to learn more about our services</p>
+            
+            <div class="contact-content">
+                <section class="section">
+                    <h2 class="section-title">Send Us a Message</h2>
+                    <p class="section-content">Have questions about our car displays or interested in partnering with us? Fill out the form below and we'll get back to you as soon as possible.</p>
+                    
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Your Name</label>
+                            <input type="text" id="name" class="form-input" placeholder="Enter your full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address</label>
+                            <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-input" placeholder="Enter your phone number">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-input" placeholder="What is this regarding?" required>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label class="form-label" for="message">Your Message</label>
+                            <textarea id="message" class="form-textarea" placeholder="Tell us more about your inquiry..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <button type="submit" class="submit-btn">Send Message</button>
+                        </div>
+                    </form>
+                </section>
+                
+                <section class="section">
+                    <h2 class="section-title">Contact Information</h2>
+                    <p class="section-content">You can also reach us through any of the following methods:</p>
+                    
+                    <div class="contact-info">
+                        <div class="info-card">
+                            <div class="info-icon">                                
+                                <img src="Icons/location.png" style="width: 50%; height: 50%; object-fit: cover;">
+                            </div>
+                            <h3 class="info-title">Our Location</h3>
+                            <p class="info-description">706 Matebeleng Village<br>Free State</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <img src="Icons/phone.png" style="width: 80%; height: 80%; object-fit: cover;">
+                            </div>
+                            <h3 class="info-title">Phone</h3>
+                            <p class="info-description">+27 63 395 3448<br>Mon-Fri, 9am-5pm</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <img src="Icons/email.png" style="width: 45%; height: 45%; object-fit: cover;">
+                            </div>
+                            <h3 class="info-title">Email</h3>
+                            <p class="info-description">ttdisplay@email.com<br>support@ttdisplay.com</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <img src="Icons/social.png" style="width: 65%; height: 65%; object-fit: cover;">
+                            </div>
+                            <h3 class="info-title">All Social Media</h3>
+                            <p class="info-description"><b> TjakameTechnicalDisplay</b></p>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="section">
+                    <h2 class="section-title">Find Us</h2>
+                    <p class="section-content">Visit our headquarters to see our latest display technologies in action:</p>
+                    
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <i>
+                                <img src="Icons/location.png" style="width: 40%; height: 40%; object-fit: cover;">
+                            </i>
+                            <p>Interactive Map Location</p>
+                            <p>706 Matebeleng Village, Free State</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="section">
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-content">Find quick answers to common questions about our services:</p>
+                    
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                How can I book a car display for my event?
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                You can book a car display by contacting us through the form above, calling our office, or emailing our events team. We'll discuss your requirements and provide a customized proposal.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                What types of vehicles do you showcase?
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                We showcase a wide range of vehicles from classic cars to modern supercars. Our displays can be customized to feature specific brands, eras, or types of vehicles based on your event's theme.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                Do you provide interactive display technology?
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                Yes! We specialize in creating interactive touchscreen displays that allow visitors to explore vehicle details, history, and specifications. Our technology enhances engagement and provides an immersive experience.
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                How far in advance should I book?
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                We recommend booking at least 4-6 weeks in advance for smaller displays and 8-12 weeks for larger exhibitions to ensure vehicle availability and proper planning.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>                        
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 TT Display. All rights reserved.</p>
+        </footer>        
+        <a href="brand.html" class="exit-btn">X</a>
+    </div>
+
+    <script>
+        // Search functionality
+        document.querySelector('.search-box button').addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-box input').value.toLowerCase();
+            alert(`Search functionality would filter content based on: ${searchTerm}`);
+        });
+        
+        document.querySelector('.search-box input').addEventListener('input', function() {
+            if (this.value === '') {
+                // Reset display if search is cleared
+            }
+        });
+        
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+        
+        // FAQ toggle functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
